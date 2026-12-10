@@ -3,23 +3,222 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Connexion UAC</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - UAC</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
+
+
+<style>
+/* Style général */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Conteneur du formulaire */
+.container {
+    width: 100%;
+    max-width: 430px;
+    background-color: white;
+    padding: 40px 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Titres */
+h1 {
+    color: #173b70;
+    font-size: 23px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #c49a36;
+    font-size: 21px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.container p {
+    color: #666;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Formulaire */
+form {
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #173b70;
+    box-shadow: 0 0 5px rgba(23, 59, 112, 0.3);
+}
+
+/* Bouton */
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #173b70;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #c49a36;
+    color: #173b70;
+}
+
+/* Liens */
+a {
+    color: #173b70;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #c49a36;
+    text-decoration: underline;
+}
+
+/* Adaptation aux téléphones */
+@media (max-width: 480px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+}
+</style>
+
 <body>
-    <h1>Connexion étudiant</h1>
 
-    <form>
-        <label>Email :</label>
-        <input type="email" name="email">
+    <div class="container">
 
-        <br><br>
+        <h1>Université Adventiste Cosendai</h1>
+        <h2>Connexion au portail étudiant</h2>
 
-        <label>Mot de passe :</label>
-        <input type="password" name="password">
+        <p>Veuillez saisir vos identifiants pour accéder à votre espace.</p>
 
-        <br><br>
+        <form id="formConnexion">
 
-        <button type="submit">Se connecter</button>
-    </form>
+            <label for="email">Adresse e-mail</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="motdepasse">Mot de passe</label>
+            <input type="password" id="motdepasse" name="motdepasse" required>
+
+            <button type="submit">Se connecter</button>
+
+        </form>
+
+        <p>
+            Vous n'avez pas encore de compte ?
+            <a href="creercompte.html">Créer un compte</a>
+        </p>
+
+    </div>
+
 </body>
 </html>
+
+<script>
+
+const formulaire = document.getElementById("formConnexion");
+
+formulaire.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const motdepasse = document.getElementById("motdepasse").value;
+
+    const donnees = {
+        email: email,
+        motdepasse: motdepasse
+    };
+
+    try {
+
+        const reponse = await fetch(
+            "http://127.0.0.1:8000/connexion",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(donnees)
+            }
+        );
+
+        const resultat = await reponse.json();
+
+        if (reponse.ok) {
+
+            // Enregistrer les informations de l'étudiant
+            sessionStorage.setItem(
+                "etudiantConnecte",
+                JSON.stringify(resultat.etudiant)
+            );
+
+            alert("Connexion réussie ! Bienvenue " +
+                resultat.etudiant.prenom);
+
+            // Rediriger vers la page d'inscription
+            window.location.href = "inscription.html";
+
+        } else {
+
+            alert(resultat.detail || "Échec de la connexion.");
+
+        }
+
+    } catch (erreur) {
+
+        alert("Impossible de contacter le serveur FastAPI.");
+        console.error(erreur);
+
+    }
+
+});
+
+</script>

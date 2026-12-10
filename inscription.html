@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription étudiant - UAC</title>
+    <link rel="stylesheet" href="style.css">
+
+
+<style>
+
+
+/* =================================
+   FORMULAIRE D'INSCRIPTION UAC
+================================= */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f3f6fa;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* Conteneur principal */
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 35px 40px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Titre principal */
+.container h1 {
+    text-align: center;
+    color: #123b68;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+/* Sous-titre */
+.container h2 {
+    text-align: center;
+    color: #d4a017;
+    margin-bottom: 35px;
+}
+
+/* Titres des sections */
+.container h3 {
+    color: #123b68;
+    font-size: 19px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    padding: 12px;
+    background-color: #f1f5f9;
+    border-left: 4px solid #d4a017;
+    border-radius: 5px;
+}
+
+/* Formulaire */
+#formInscription {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Étiquettes */
+#formInscription label {
+    font-weight: bold;
+    margin-bottom: 8px;
+    margin-top: 12px;
+    color: #333;
+}
+
+/* Champs de saisie */
+#formInscription input,
+#formInscription select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #ccd5df;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: white;
+    outline: none;
+}
+
+/* Effet au clic */
+#formInscription input:focus,
+#formInscription select:focus {
+    border-color: #123b68;
+    box-shadow: 0 0 5px rgba(18, 59, 104, 0.2);
+}
+
+/* Informations personnelles */
+#formInscription input[readonly] {
+    background-color: #e9eef4;
+    color: #555;
+    cursor: not-allowed;
+}
+
+/* Dépôt des documents */
+#formInscription input[type="file"] {
+    padding: 15px;
+    border: 2px dashed #123b68;
+    background-color: #f8fafc;
+    cursor: pointer;
+}
+
+/* Bouton de soumission */
+#formInscription button {
+    margin-top: 30px;
+    padding: 15px;
+    background-color: #123b68;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Survol du bouton */
+#formInscription button:hover {
+    background-color: #d4a017;
+    color: #123b68;
+}
+
+/* Adaptation aux téléphones */
+@media screen and (max-width: 600px) {
+    .container {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .container h1 {
+        font-size: 22px;
+    }
+
+    .container h2 {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Université Adventiste Cosendai</h1>
+    <h2>Formulaire d'inscription</h2>
+
+    <form id="formInscription">
+
+        <h3>1. Informations personnelles</h3>
+
+        <label>Nom</label>
+        <input type="text" id="nom" readonly>
+
+        <label>Prénom</label>
+        <input type="text" id="prenom" readonly>
+
+        <label>Adresse e-mail</label>
+        <input type="email" id="email" readonly>
+
+        <label>Téléphone</label>
+        <input type="tel" id="telephone" readonly>
+
+        <h3>2. Informations académiques</h3>
+
+        <label for="filiere">Filière</label>
+        <select id="filiere" required>
+            <option value="">Choisir une filière</option>
+            <option value="Génie logiciel et systèmes d'information">
+                Génie logiciel et systèmes d'information
+            </option>
+            <option value="Maintenance réseau et systèmes informatiques">
+                Maintenance réseau et systèmes informatiques
+            </option>
+        </select>
+
+        <label for="niveau">Niveau d'étude</label>
+        <select id="niveau" required>
+            <option value="">Choisir le niveau</option>
+            <option value="Licence 1">Licence 1</option>
+            <option value="Licence 2">Licence 2</option>
+            <option value="Licence 3">Licence 3</option>
+            <option value="Master 1">Master 1</option>
+            <option value="Master 2">Master 2</option>
+        </select>
+
+        <label for="annee">Année académique</label>
+        <select id="annee" required>
+            <option value="">Choisir l'année académique</option>
+            <option value="2026-2027">2026-2027</option>
+            <option value="2027-2028">2027-2028</option>
+        </select>
+
+        <h3>3. Dépôt des dossiers</h3>
+
+        <label for="dossier">Ajouter les documents administratifs</label>
+        <input type="file" id="dossier" multiple required
+               accept=".pdf,.jpg,.jpeg,.png">
+
+        <button type="submit">Soumettre mon inscription</button>
+
+    </form>
+
+</div>
+
+<script src="inscription.js"></script>
+
+</body>
+</html>
+
+<script>
+
+
+// Récupérer l'étudiant connecté
+const etudiant = JSON.parse(
+    sessionStorage.getItem("etudiantConnecte")
+);
+
+// Vérifier la connexion
+if (!etudiant) {
+    alert("Veuillez vous connecter avant de poursuivre.");
+    window.location.href = "login.html";
+} else {
+    document.getElementById("nom").value = etudiant.nom;
+    document.getElementById("prenom").value = etudiant.prenom;
+    document.getElementById("email").value = etudiant.email;
+    document.getElementById("telephone").value = etudiant.telephone || "";
+}
+
+// Récupérer le formulaire
+const formulaire = document.getElementById("formInscription");
+
+formulaire.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    // Récupérer les informations
+    const filiere = document.getElementById("filiere").value;
+    const niveau = document.getElementById("niveau").value;
+    const annee = document.getElementById("annee").value;
+    const documents = document.getElementById("dossier").files;
+
+    if (documents.length === 0) {
+        alert("Veuillez ajouter au moins un document.");
+        return;
+    }
+
+    // Préparer les données à envoyer
+    const donnees = new FormData();
+
+    donnees.append("etudiant_id", etudiant.id);
+    donnees.append("filiere", filiere);
+    donnees.append("niveau", niveau);
+    donnees.append("annee_academique", annee);
+
+    // Ajouter chaque document
+    for (let i = 0; i < documents.length; i++) {
+        donnees.append("fichiers", documents[i]);
+    }
+
+    try {
+        const reponse = await fetch(
+            "http://127.0.0.1:8000/inscriptions",
+            {
+                method: "POST",
+                body: donnees
+            }
+        );
+
+        const resultat = await reponse.json();
+
+        if (reponse.ok) {
+            alert(resultat.message);
+            formulaire.reset();
+        } else {
+            alert(resultat.detail || "Erreur lors de l'inscription.");
+        }
+
+    } catch (erreur) {
+        console.error(erreur);
+        alert("Impossible de contacter le serveur FastAPI.");
+    }
+});
+
+</script>

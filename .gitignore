@@ -1,0 +1,23 @@
+
+# Environnement Python
+venv/
+.venv/
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Configuration locale
+.env
+
+# Documents déposés par les étudiants
+uploads/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Configuration locale des outils
+.idea/
+.vscode/
